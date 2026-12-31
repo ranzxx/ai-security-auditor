@@ -28,6 +28,13 @@ Next.js (Frontend) ──POST /api/audit──> FastAPI (Backend) ──> OpenRo
 - **Minimalist UI:** Clean monochrome interface built with Tailwind CSS and `shadcn/ui`.
 - **Unit Tested Backend:** FastAPI endpoints and schema validation tested offline using `pytest` and `AsyncMock`.
 
+## Limitations
+
+- **LLM-assisted, not a replacement for manual review:** This tool uses an LLM to suggest potential security issues based on the provided snippet. Findings are not guaranteed to be complete or accurate and always require human verification.
+- **False positives & false negatives:** The model may flag safe code as risky or miss real vulnerabilities, especially when issues span multiple files or depend on runtime configuration.
+- **Context limit:** Analysis is limited to single pasted snippets (`max_length` enforced by the API) and does not inspect the full repository, dependencies, or deployment environment.
+- **Rate limiting:** The public API endpoint is rate-limited (`10/minute` per IP) using `slowapi` (in-memory storage, suitable for single-instance demos).
+
 ## Tech Stack
 
 - **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui
