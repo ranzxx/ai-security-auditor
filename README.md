@@ -13,7 +13,7 @@ A full-stack web application that analyzes API endpoints and code snippets for c
 ## Architecture
 
 ```text
-Next.js (Frontend) ──POST /api/audit──> FastAPI (Backend) ──> OpenRouter LLM (+ Fallbacks)
+Next.js (Frontend) ──POST /api/audit──> FastAPI (Backend) ──> OpenRouter LLM
        ^                                       │
        └────────── Validated JSON ─────────────┘
                   (Pydantic Schema)
@@ -22,7 +22,6 @@ Next.js (Frontend) ──POST /api/audit──> FastAPI (Backend) ──> OpenRo
 ## Features
 
 - **Structured Security Analysis:** Detects vulnerabilities such as SQL injection, hardcoded secrets, broken object-level authorization (BOLA), sensitive data exposure, and missing rate limiting.
-- **Model Fallbacks:** Supports automatic OpenRouter fallback models via environment configuration to improve reliability.
 - **Severity Classification:** Categorizes findings into `high`, `medium`, `low`, and `info` with clear descriptions and remediation steps.
 - **Type-Safe Contract:** Enforces matching request/response schemas across Python (`Pydantic`) and TypeScript.
 - **Minimalist UI:** Clean monochrome interface built with Tailwind CSS and `shadcn/ui`.
@@ -87,7 +86,7 @@ cd backend
 uv sync
 ```
 
-Copy `.env.example` to `.env` and fill in your values (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, optional `OPENROUTER_FALLBACK_MODELS`, and `FRONTEND_URL`):
+Copy `.env.example` to `.env` and fill in your values (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, and `FRONTEND_URL`):
 
 ```bash
 # macOS / Linux / Git Bash

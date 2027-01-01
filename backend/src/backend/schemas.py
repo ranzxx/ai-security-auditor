@@ -17,3 +17,6 @@ class Finding(BaseModel):
 class AuditResponse(BaseModel):
     summary: str
     findings: list[Finding]
+
+class AuditError(Exception):
+    pass
